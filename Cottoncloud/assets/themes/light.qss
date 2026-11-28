@@ -1,0 +1,5 @@
+/* TODO: Define Light Mode palette for Sidebar, Toolbar, FileGrid, and ProgressBar */
+QMainWindow, QWidget {
+    background-color: #F5F7FB;
+    color: #1E2430;
+}
