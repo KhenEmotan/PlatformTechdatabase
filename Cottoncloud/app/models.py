@@ -42,3 +42,4 @@ class FileRecord:
     deleted_at: Optional[str]
     created_at: str
     updated_at: str
+    is_shared: bool = False

@@ -25,6 +25,7 @@ def main() -> int:
     user = repo.get_default_user()
 
     app = QApplication(sys.argv)
+    app.setApplicationName("CottonCloud")
     theme_manager = ThemeManager(app, repo, user.id)
     theme_manager.apply_theme(user.theme, persist=False)
 

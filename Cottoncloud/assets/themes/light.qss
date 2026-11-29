@@ -1,5 +1,234 @@
-/* TODO: Define Light Mode palette for Sidebar, Toolbar, FileGrid, and ProgressBar */
 QMainWindow, QWidget {
-    background-color: #F5F7FB;
-    color: #1E2430;
+    background-color: #eaf2ff;
+    color: #0d2a5c;
+    font-family: "Segoe UI", "Arial";
+    font-size: 10pt;
+}
+QLabel { background-color: transparent; }
+QWidget#Sidebar {
+    background: #ffffff;
+    border-right: 1px solid #dde8fa;
+}
+QLabel#Brand {
+    color: #0d2a5c;
+    font-size: 21pt;
+    font-weight: 800;
+    padding: 3px 4px 18px;
+}
+QListWidget#Navigation {
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 2px 0;
+}
+QListWidget#Navigation::item {
+    color: #6f86ad;
+    border-radius: 10px;
+    min-height: 36px;
+    padding: 5px 9px;
+}
+QListWidget#Navigation::item:hover {
+    color: #0d2a5c;
+    background: #eaf2ff;
+}
+QListWidget#Navigation::item:selected {
+    color: #1f6fff;
+    background: #e3eeff;
+    font-weight: 600;
+}
+QLabel#StorageTitle {
+    color: #6f86ad;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding-top: 8px;
+}
+QProgressBar#StorageBar {
+    background: #eaf2ff;
+    border: none;
+    border-radius: 4px;
+    max-height: 8px;
+}
+QProgressBar#StorageBar::chunk {
+    background: #1f6fff;
+    border-radius: 4px;
+}
+QLabel#StorageLabel, QLabel#StatusLabel {
+    color: #6f86ad;
+    font-size: 8pt;
+}
+QWidget#MainPanel, QWidget#PageHeading, QWidget#QuickActions {
+    background: #eaf2ff;
+}
+QDialog#SettingsDialog { background: #ffffff; color: #0d2a5c; }
+QDialog#SettingsDialog QLabel { background-color: transparent; }
+QLabel#DialogTitle { color: #0d2a5c; font-size: 18pt; font-weight: 700; }
+QLabel#SettingsStorage { color: #6f86ad; padding-top: 8px; }
+QComboBox {
+    color: #0d2a5c;
+    background: #ffffff;
+    border: 1px solid #dde8fa;
+    border-radius: 8px;
+    padding: 7px 10px;
+}
+QComboBox QAbstractItemView { color: #0d2a5c; background: #ffffff; selection-background-color: #e3eeff; }
+QWidget#Toolbar {
+    background: #eaf2ff;
+    border: none;
+}
+QLabel#LocationLabel {
+    color: #0d2a5c;
+    font-size: 9pt;
+    font-weight: 600;
+}
+QLineEdit#SearchInput {
+    background: #ffffff;
+    border: 1px solid #dde8fa;
+    border-radius: 12px;
+    padding: 8px 12px;
+    color: #0d2a5c;
+    selection-background-color: #1f6fff;
+}
+QLineEdit#SearchInput:focus {
+    border-color: #8db5ff;
+}
+QPushButton {
+    border: 1px solid #dde8fa;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #42628f;
+    padding: 8px 12px;
+}
+QPushButton:hover {
+    background: #f4f8ff;
+    color: #0d2a5c;
+}
+QPushButton#PrimaryButton {
+    color: #ffffff;
+    background: #1f6fff;
+    border-color: #1f6fff;
+    font-weight: 600;
+}
+QPushButton#PrimaryButton:hover {
+    background: #145ddd;
+}
+QPushButton#QuietButton {
+    border-color: transparent;
+    background: transparent;
+    color: #0d2a5c;
+    padding: 7px 10px;
+}
+QPushButton#QuietButton:hover {
+    background: #ffffff;
+}
+QWidget#PageHeading {
+    background: #eaf2ff;
+}
+QLabel#Eyebrow {
+    color: #6f86ad;
+    font-size: 8pt;
+    font-weight: 700;
+    letter-spacing: 1.1px;
+}
+QLabel#PageTitle {
+    color: #0d2a5c;
+    font-size: 22pt;
+    font-weight: 700;
+}
+QLabel#PageSubtitle {
+    color: #6f86ad;
+    font-size: 9pt;
+}
+QToolButton#ShortcutButton {
+    background: #ffffff;
+    border: 1px solid #dde8fa;
+    border-radius: 15px;
+    color: #6f86ad;
+    padding: 8px 3px;
+    font-size: 9pt;
+}
+QToolButton#ShortcutButton:hover {
+    background: #f8fbff;
+    border-color: #a9c9ff;
+    color: #1f6fff;
+}
+QListWidget#FileGrid {
+    background: transparent;
+    border: none;
+    outline: none;
+    padding: 5px 10px 20px;
+}
+QListWidget#FileGrid::item {
+    background: #ffffff;
+    border: 1px solid #dde8fa;
+    border-radius: 15px;
+    color: #0d2a5c;
+    padding: 12px 8px;
+}
+QListWidget#FileGrid::item:hover {
+    border-color: #a9c9ff;
+    background: #fbfdff;
+}
+QListWidget#FileGrid::item:selected {
+    background: #e3eeff;
+    border-color: #79aaff;
+    color: #145ddd;
+}
+QTableWidget#FileTable {
+    background: #ffffff;
+    alternate-background-color: #f9fbff;
+    border: 1px solid #dde8fa;
+    border-radius: 15px;
+    gridline-color: transparent;
+    outline: none;
+    selection-background-color: #e3eeff;
+    selection-color: #145ddd;
+}
+QTableWidget#FileTable::item {
+    padding: 7px;
+    border-bottom: 1px solid #edf2fb;
+}
+QHeaderView::section {
+    color: #6f86ad;
+    background: #ffffff;
+    border: none;
+    border-bottom: 1px solid #dde8fa;
+    padding: 10px 8px;
+    font-size: 8pt;
+    font-weight: 600;
+}
+QLabel#EmptyState {
+    color: #6f86ad;
+    font-size: 11pt;
+}
+QStatusBar {
+    background: #eaf2ff;
+    color: #6f86ad;
+}
+QMenu {
+    background: #ffffff;
+    border: 1px solid #dde8fa;
+    border-radius: 9px;
+    padding: 5px;
+}
+QMenu::item {
+    padding: 8px 22px 8px 10px;
+    border-radius: 5px;
+}
+QMenu::item:selected {
+    color: #1f6fff;
+    background: #e3eeff;
+}
+QScrollBar:vertical {
+    width: 9px;
+    background: transparent;
+    margin: 2px;
+}
+QScrollBar::handle:vertical {
+    background: #c5d7f2;
+    border-radius: 4px;
+    min-height: 30px;
+}
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0;
 }
