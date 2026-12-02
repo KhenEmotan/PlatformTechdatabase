@@ -14,6 +14,9 @@ CREATE TABLE IF NOT EXISTS users (
     storage_quota_bytes INTEGER NOT NULL,
     theme TEXT NOT NULL DEFAULT 'dark' CHECK (theme IN ('light', 'dark')),
     view_mode TEXT NOT NULL DEFAULT 'grid' CHECK (view_mode IN ('grid', 'list')),
+    startup_section TEXT NOT NULL DEFAULT 'home' CHECK (startup_section IN ('home', 'all')),
+    confirm_delete INTEGER NOT NULL DEFAULT 1 CHECK (confirm_delete IN (0, 1)),
+    reduce_motion INTEGER NOT NULL DEFAULT 0 CHECK (reduce_motion IN (0, 1)),
     created_at TEXT NOT NULL
 );
 CREATE TABLE IF NOT EXISTS folders (
@@ -68,6 +71,15 @@ class Database:
             file_columns = {row["name"] for row in conn.execute("PRAGMA table_info(files)")}
             if "is_shared" not in file_columns:
                 conn.execute("ALTER TABLE files ADD COLUMN is_shared INTEGER NOT NULL DEFAULT 0")
+            user_columns = {row["name"] for row in conn.execute("PRAGMA table_info(users)")}
+            migrations = {
+                "startup_section": "ALTER TABLE users ADD COLUMN startup_section TEXT NOT NULL DEFAULT 'home' CHECK (startup_section IN ('home', 'all'))",
+                "confirm_delete": "ALTER TABLE users ADD COLUMN confirm_delete INTEGER NOT NULL DEFAULT 1 CHECK (confirm_delete IN (0, 1))",
+                "reduce_motion": "ALTER TABLE users ADD COLUMN reduce_motion INTEGER NOT NULL DEFAULT 0 CHECK (reduce_motion IN (0, 1))",
+            }
+            for column, statement in migrations.items():
+                if column not in user_columns:
+                    conn.execute(statement)
             conn.execute(
                 """INSERT OR IGNORE INTO users
                    (username, storage_quota_bytes, theme, view_mode, created_at)

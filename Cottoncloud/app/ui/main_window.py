@@ -3,10 +3,11 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Optional
 
-from PyQt6.QtCore import QSize, Qt, QUrl
+from PyQt6.QtCore import QEasingCurve, QPropertyAnimation, QSize, Qt, QUrl
 from PyQt6.QtGui import QDesktopServices
 from PyQt6.QtWidgets import (
-    QFileDialog, QFrame, QHBoxLayout, QLabel, QMainWindow, QMessageBox, QProgressBar, QDialog, QVBoxLayout, QWidget,
+    QFileDialog, QFrame, QGraphicsOpacityEffect, QHBoxLayout, QLabel, QMainWindow,
+    QMessageBox, QProgressBar, QDialog, QVBoxLayout, QWidget,
     QInputDialog, QPushButton, QToolButton,
 )
 
@@ -33,7 +34,7 @@ class MainWindow(QMainWindow):
         self.storage_service = storage_service
         self.theme_manager = theme_manager
         self.user = repo.get_default_user()
-        self.current_section = "home"
+        self.current_section = self.user.startup_section
         self.home_tab = "recent"
         self.current_folder_id: Optional[int] = None
 
@@ -81,6 +82,12 @@ class MainWindow(QMainWindow):
         content_layout.addWidget(self.home_tabs)
 
         self.file_grid = FileGrid()
+        self._grid_opacity = QGraphicsOpacityEffect(self.file_grid)
+        self._grid_opacity.setOpacity(1.0)
+        self.file_grid.setGraphicsEffect(self._grid_opacity)
+        self._tab_animation = QPropertyAnimation(self._grid_opacity, b"opacity", self)
+        self._tab_animation.setDuration(220)
+        self._tab_animation.setEasingCurve(QEasingCurve.Type.OutCubic)
         content_layout.addWidget(self.file_grid, stretch=1)
 
         self.home_overview = self._build_home_overview()
@@ -208,6 +215,18 @@ class MainWindow(QMainWindow):
         for key, button in self.home_tab_buttons.items():
             button.setChecked(key == tab)
         self.refresh_view()
+        self._animate_tab_change()
+
+    def _animate_tab_change(self) -> None:
+        if self.user.reduce_motion:
+            self._tab_animation.stop()
+            self._grid_opacity.setOpacity(1.0)
+            return
+        self._tab_animation.stop()
+        self._grid_opacity.setOpacity(0.35)
+        self._tab_animation.setStartValue(0.35)
+        self._tab_animation.setEndValue(1.0)
+        self._tab_animation.start()
 
     def resizeEvent(self, event) -> None:
         super().resizeEvent(event)
@@ -250,20 +269,28 @@ class MainWindow(QMainWindow):
         self.toolbar.search_input.clear()
         self.sidebar.select_key(section)
         self.refresh_view()
+        self._animate_tab_change()
 
     def _open_settings(self) -> None:
         used = self.repo.get_storage_used(self.user.id)
         dialog = SettingsDialog(
             self.theme_manager.current_theme, self.user.view_mode, used,
-            self.user.storage_quota_bytes, self,
+            self.user.storage_quota_bytes, startup_section=self.user.startup_section,
+            confirm_delete=self.user.confirm_delete, reduce_motion=self.user.reduce_motion,
+            parent=self,
         )
         if dialog.exec() != QDialog.DialogCode.Accepted:
             return
         theme = str(dialog.appearance.currentData())
         view_mode = str(dialog.default_view.currentData())
+        startup_section = str(dialog.startup_page.currentData())
         self.theme_manager.apply_theme(theme)
         self.toolbar.set_theme_mode(theme)
         self._set_view_mode(view_mode)
+        self.repo.update_preferences(
+            self.user.id, startup_section, dialog.confirm_delete_checkbox.isChecked(),
+            dialog.reduce_motion_checkbox.isChecked(),
+        )
         self.user = self.repo.get_default_user()
 
     def _toggle_theme(self) -> None:
@@ -499,14 +526,15 @@ class MainWindow(QMainWindow):
         self.statusBar().showMessage("Item restored", 2500)
 
     def _delete_forever(self, kind: str, item_id: int) -> None:
-        answer = QMessageBox.question(
-            self, "Delete permanently?",
-            "This item and its stored contents will be removed permanently.",
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
-            QMessageBox.StandardButton.Cancel,
-        )
-        if answer != QMessageBox.StandardButton.Yes:
-            return
+        if self.user.confirm_delete:
+            answer = QMessageBox.question(
+                self, "Delete permanently?",
+                "This item and its stored contents will be removed permanently.",
+                QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.Cancel,
+                QMessageBox.StandardButton.Cancel,
+            )
+            if answer != QMessageBox.StandardButton.Yes:
+                return
         if kind == "folder":
             self.storage_service.delete_folder_permanently(item_id)
         else:

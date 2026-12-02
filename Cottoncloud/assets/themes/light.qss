@@ -10,10 +10,8 @@ QWidget#Sidebar {
     border-right: 1px solid #dde8fa;
 }
 QLabel#Brand {
-    color: #0d2a5c;
-    font-size: 21pt;
-    font-weight: 800;
-    padding: 3px 4px 18px;
+    background: transparent;
+    padding: 0 0 12px;
 }
 QListWidget#Navigation {
     background: transparent;
@@ -64,6 +62,10 @@ QDialog#SettingsDialog { background: #ffffff; color: #0d2a5c; }
 QDialog#SettingsDialog QLabel { background-color: transparent; }
 QLabel#DialogTitle { color: #0d2a5c; font-size: 18pt; font-weight: 700; }
 QLabel#SettingsStorage { color: #6f86ad; padding-top: 8px; }
+QCheckBox { background: transparent; color: #42628f; spacing: 9px; }
+QCheckBox::indicator { width: 17px; height: 17px; }
+QCheckBox::indicator:unchecked { background: #ffffff; border: 1px solid #b9cbe5; border-radius: 4px; }
+QCheckBox::indicator:checked { background: #1f6fff; border: 1px solid #1f6fff; border-radius: 4px; }
 QComboBox {
     color: #0d2a5c;
     background: #ffffff;

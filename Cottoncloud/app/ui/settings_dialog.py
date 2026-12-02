@@ -1,14 +1,15 @@
 from __future__ import annotations
 
 from PyQt6.QtWidgets import (
-    QComboBox, QDialog, QDialogButtonBox, QFormLayout, QLabel, QVBoxLayout,
+    QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QLabel, QVBoxLayout,
 )
 
 
 class SettingsDialog(QDialog):
     def __init__(
         self, theme: str, view_mode: str, used_bytes: int, quota_bytes: int,
-        parent=None,
+        startup_section: str = "home", confirm_delete: bool = True,
+        reduce_motion: bool = False, parent=None,
     ) -> None:
         super().__init__(parent)
         self.setWindowTitle("CottonCloud settings")
@@ -37,9 +38,21 @@ class SettingsDialog(QDialog):
         self.default_view.addItem("Grid", "grid")
         self.default_view.addItem("List", "list")
         self.default_view.setCurrentIndex(0 if view_mode == "grid" else 1)
+        self.startup_page = QComboBox()
+        self.startup_page.addItem("Home", "home")
+        self.startup_page.addItem("Files", "all")
+        self.startup_page.setCurrentIndex(0 if startup_section == "home" else 1)
         form.addRow("Appearance", self.appearance)
         form.addRow("File layout", self.default_view)
+        form.addRow("Open on startup", self.startup_page)
         layout.addLayout(form)
+
+        self.confirm_delete_checkbox = QCheckBox("Ask before permanently deleting items")
+        self.confirm_delete_checkbox.setChecked(confirm_delete)
+        self.reduce_motion_checkbox = QCheckBox("Reduce tab transition animations")
+        self.reduce_motion_checkbox.setChecked(reduce_motion)
+        layout.addWidget(self.confirm_delete_checkbox)
+        layout.addWidget(self.reduce_motion_checkbox)
 
         self.storage_summary = QLabel(
             f"{self._format_bytes(used_bytes)} used of {self._format_bytes(quota_bytes)}"

@@ -87,4 +87,21 @@ def test_settings_dialog_has_distinct_preferences(qapp) -> None:
 
     assert dialog.appearance.currentData() == "dark"
     assert dialog.default_view.currentData() == "grid"
+    assert dialog.startup_page.currentData() == "home"
+    assert dialog.confirm_delete_checkbox.isChecked()
+    assert not dialog.reduce_motion_checkbox.isChecked()
     assert dialog.storage_summary.text() == "512 B used of 1.0 KB"
+
+
+def test_user_preferences_persist(tmp_path: Path) -> None:
+    db = Database(tmp_path / "settings.db")
+    db.initialize()
+    repo = Repository(db)
+    user = repo.get_default_user()
+
+    repo.update_preferences(user.id, "all", False, True)
+    saved = repo.get_default_user()
+
+    assert saved.startup_section == "all"
+    assert not saved.confirm_delete
+    assert saved.reduce_motion

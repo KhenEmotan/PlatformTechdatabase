@@ -12,6 +12,9 @@ class UserSettings:
     theme: str
     view_mode: str
     created_at: str
+    startup_section: str = "home"
+    confirm_delete: bool = True
+    reduce_motion: bool = False
 
 
 @dataclass(slots=True)

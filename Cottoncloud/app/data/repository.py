@@ -51,7 +51,11 @@ class Repository:
             row = conn.execute("SELECT * FROM users WHERE username = ?", (DEFAULT_USERNAME,)).fetchone()
         if row is None:
             return UserSettings(1, DEFAULT_USERNAME, DEFAULT_QUOTA_BYTES, "dark", "grid", "")
-        return UserSettings(row["id"], row["username"], row["storage_quota_bytes"], row["theme"], row["view_mode"], row["created_at"])
+        return UserSettings(
+            row["id"], row["username"], row["storage_quota_bytes"], row["theme"],
+            row["view_mode"], row["created_at"], row["startup_section"],
+            bool(row["confirm_delete"]), bool(row["reduce_motion"]),
+        )
 
     def update_theme(self, user_id: int, theme: str) -> None:
         with self._connection() as conn:
@@ -60,6 +64,16 @@ class Repository:
     def update_view_mode(self, user_id: int, view_mode: str) -> None:
         with self._connection() as conn:
             conn.execute("UPDATE users SET view_mode = ? WHERE id = ?", ("list" if view_mode == "list" else "grid", user_id))
+
+    def update_preferences(
+        self, user_id: int, startup_section: str, confirm_delete: bool, reduce_motion: bool,
+    ) -> None:
+        section = "all" if startup_section == "all" else "home"
+        with self._connection() as conn:
+            conn.execute(
+                "UPDATE users SET startup_section = ?, confirm_delete = ?, reduce_motion = ? WHERE id = ?",
+                (section, int(confirm_delete), int(reduce_motion), user_id),
+            )
 
     def get_storage_used(self, user_id: int) -> int:
         with self._connection() as conn:

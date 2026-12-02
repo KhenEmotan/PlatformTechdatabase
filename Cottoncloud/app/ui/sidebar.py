@@ -1,11 +1,12 @@
 from __future__ import annotations
 
-from PyQt6.QtCore import Qt, pyqtSignal
-from PyQt6.QtCore import QSize
+from PyQt6.QtCore import QSize, Qt, pyqtSignal
+from PyQt6.QtGui import QPixmap
 from PyQt6.QtWidgets import (
     QFrame, QHBoxLayout, QLabel, QListWidget, QListWidgetItem, QProgressBar,
     QPushButton, QVBoxLayout, QWidget,
 )
+from app.config import ASSETS_DIR
 from app.ui.icons import icon
 
 
@@ -36,9 +37,16 @@ class Sidebar(QWidget):
         layout.setContentsMargins(18, 20, 18, 16)
         layout.setSpacing(7)
 
-        self.brand = QLabel("Cotton <span style='color:#4b82f5'>Cloud</span>")
+        self.brand = QLabel()
         self.brand.setObjectName("Brand")
-        self.brand.setTextFormat(Qt.TextFormat.RichText)
+        logo = QPixmap(str(ASSETS_DIR / "cottoncloud-logo.png"))
+        if not logo.isNull():
+            self.brand.setPixmap(logo.scaled(
+                QSize(228, 88), Qt.AspectRatioMode.KeepAspectRatio,
+                Qt.TransformationMode.SmoothTransformation,
+            ))
+            self.brand.setFixedHeight(100)
+            self.brand.setAlignment(Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(self.brand)
 
         self.nav_list = QListWidget()

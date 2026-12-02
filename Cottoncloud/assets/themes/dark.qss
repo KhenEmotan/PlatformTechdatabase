@@ -15,10 +15,8 @@ QFrame#StorageCard, QFrame#OverviewCard {
     border-radius: 16px;
 }
 QLabel#Brand {
-    color: #eef1f7;
-    font-size: 21pt;
-    font-weight: 800;
-    padding: 3px 4px 18px;
+    background: transparent;
+    padding: 0 0 12px;
 }
 QListWidget#Navigation {
     background: transparent;
@@ -168,6 +166,10 @@ QDialog#SettingsDialog { background: #1a1d23; }
 QDialog#SettingsDialog QLabel { background-color: transparent; }
 QLabel#DialogTitle { color: #eef1f7; font-size: 18pt; font-weight: 700; }
 QLabel#SettingsStorage { color: #8d97ab; padding-top: 8px; }
+QCheckBox { background: transparent; color: #c0c8d6; spacing: 9px; }
+QCheckBox::indicator { width: 17px; height: 17px; }
+QCheckBox::indicator:unchecked { background: #101216; border: 1px solid #3a414e; border-radius: 4px; }
+QCheckBox::indicator:checked { background: #4b82f5; border: 1px solid #4b82f5; border-radius: 4px; }
 QComboBox {
     color: #eef1f7;
     background: #101216;
